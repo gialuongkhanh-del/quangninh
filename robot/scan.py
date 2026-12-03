@@ -73,13 +73,18 @@ def main():
     month_start = scan_day.replace(day=1)
     settings = {r["key"]: r["value"] for r in api("GET", "qn_setting", params={"select": "key,value"})}
     tag = fold(str(settings.get("hashtag") or "")).strip()
+    tag_only = bool(settings.get("hashtag_only")) and bool(tag)
+    try:
+        count_from = datetime.strptime(str(settings.get("count_from") or "2000-01-01"), "%Y-%m-%d").date()
+    except ValueError:
+        count_from = datetime(2000, 1, 1).date()
 
     pgs = get_all("qn_pg", {"select": "id,handle", "active": "eq.true", "handle": "not.is.null"})
     if ONLY:
         pgs = [p for p in pgs if p["handle"] == ONLY]
     channels = {c["handle"]: c for c in get_all("qn_channel", {"select": "*"})}
     scan = api("POST", "qn_scan", {"day": str(scan_day), "kind": KIND, "total": len(pgs)}, prefer="return=representation")[0]
-    print(f"Ngày {scan_day} · {len(pgs)} kênh · hashtag {tag or '(không)'}", flush=True)
+    print(f"Ngày {scan_day} · {len(pgs)} kênh · hashtag {tag or '(không)'}" + (f" · chỉ tính video có hashtag từ {count_from}" if tag_only else ""), flush=True)
 
     ok = failed = new_videos_total = 0
     queue, retry = list(pgs), []
@@ -108,24 +113,27 @@ def main():
                     likes = likes or 0
                     posted = vn_day(e.get("timestamp"))
                     prev = old.get(e["id"])
-                    if prev:
+                    text = (e.get("title") or e.get("description") or "")[:500]
+                    has_tag = bool(tag) and tag in fold(text)
+                    counted = (has_tag or not tag_only) and posted is not None and posted >= count_from \
+                        and not (first and posted < month_start)
+                    if counted and prev:
                         d = daily.setdefault(scan_day, [0, 0, 0])
                         d[0] += max(0, views - (prev["views"] or 0))
                         d[1] += max(0, likes - (prev["likes"] or 0))
-                    elif not (first and posted and posted < month_start):
-                        key = posted if posted and month_start <= posted <= scan_day else scan_day
+                    elif counted:
+                        key = posted if month_start <= posted <= scan_day else scan_day
                         d = daily.setdefault(key, [0, 0, 0])
                         d[0] += views
                         d[1] += likes
-                        if posted and posted >= month_start:
+                        if posted >= month_start:
                             d[2] += 1
                             new_videos_total += 1
-                    text = (e.get("title") or e.get("description") or "")[:500]
                     rows.append({"id": e["id"], "handle": h, "pg_id": pg["id"],
                                  "posted_at": datetime.fromtimestamp(e["timestamp"], timezone.utc).isoformat() if e.get("timestamp") else None,
                                  "title": text, "views": views, "likes": likes,
                                  "comments": e.get("comment_count") or 0, "shares": e.get("repost_count") or 0,
-                                 "has_hashtag": bool(tag) and tag in fold(text),
+                                 "has_hashtag": has_tag,
                                  "updated_at": datetime.now(timezone.utc).isoformat()})
                 if entries and missing_stats == len(entries):
                     raise RuntimeError("TikTok không trả số view của video")
