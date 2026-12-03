@@ -57,7 +57,12 @@ def fetch(handle, limit):
             "extract_flat": "in_playlist", "playlistend": limit,
             "socket_timeout": 30, "retries": 2, "extractor_retries": 2}
     with YoutubeDL(opts) as y:
-        info = y.extract_info(f"https://www.tiktok.com/@{handle}", download=False)
+        try:
+            info = y.extract_info(f"https://www.tiktok.com/@{handle}", download=False)
+        except Exception as ex:
+            if "does not have any videos" in str(ex):
+                return {"id": handle, "entries": []}, []
+            raise
     entries = [e for e in (info.get("entries") or []) if e and e.get("id")][:limit]
     return info, entries
 
@@ -85,7 +90,7 @@ def main():
             first = not ch.get("scanned_once")
             try:
                 info, entries = fetch(h, FIRST_TIME if first else LATEST)
-                if not entries and not info:
+                if info is None:
                     raise RuntimeError("Không đọc được video")
                 ids = [e["id"] for e in entries]
                 old = {}
