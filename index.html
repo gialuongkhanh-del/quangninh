@@ -682,7 +682,7 @@ function qnDrawOverview_(){
  const att=o.attention;
  const list=(rows,fn)=>rows.length?`<ul>${rows.map(fn).join('')}</ul>`:'<ul><li>Không có.</li></ul>';
  const pgLine=r=>`<li><b>${e_(r.name)}</b> · ${e_(r.group||'')} · ${e_(r.shop||r.chain||'')}${r.handle?` · <a href="https://www.tiktok.com/@${e_(r.handle)}" target="_blank" rel="noopener">@${e_(r.handle)}</a>`:''}</li>`;
- const rank=(rows,label)=>rows.length?`<ul class="qn-rank">${rows.map((g,i)=>`<li><span class="no">${i+1}</span><div style="min-width:0"><div class="nm">${e_(g.name)}</div><div class="meta">${g.pgs} PG · ${qnFmt(g.videos)} video · ${g.noLink?g.noLink+' chưa link':'đủ link'}</div>${qnProg(g.monthViews,g.targetViews,o.pace)}</div><div class="r">${qnShort(g.views)}<div class="meta">${qnPct(g.monthViews,g.targetViews)}% target</div></div></li>`).join('')}</ul>`:`<div class="qn-empty">Chưa có ${label}.</div>`;
+ const rank=(rows,label)=>rows.length?`<ul class="qn-rank">${rows.map((g,i)=>`<li><span class="no">${i+1}</span><div style="min-width:0"><div class="nm">${e_(g.name)}</div><div class="meta">${g.pgs} PG · ${qnFmt(g.videos)} video · ${g.noLink?g.noLink+' chưa link':'đủ link'}</div>${g.targetViews?qnProg(g.monthViews,g.targetViews,o.pace):''}</div><div class="r">${qnShort(g.views)}<div class="meta">${g.targetViews?qnPct(g.monthViews,g.targetViews)+'% target':'view'}</div></div></li>`).join('')}</ul>`:`<div class="qn-empty">Chưa có ${label}.</div>`;
  const months=qnMonths();
  root.innerHTML=`
  <div class="qn-bar"><div><h2>Tổng quan</h2><div class="qn-sub">${qnMonthLabel(o.month)} · ${e_(scopeName)} · ${k.pgs} PG · Cập nhật ${e_(upd)}${o.tagOnly?` · chỉ tính video có <b>${e_(o.hashtag)}</b> từ ${qnDay(o.countFrom)}`:''}</div></div>
@@ -693,8 +693,8 @@ function qnDrawOverview_(){
    <div class="qn-seg">${[['month','Cả tháng'],['7d','7 ngày'],['yesterday','Hôm qua']].map(([v,l])=>`<button data-range="${v}" class="${o.range===v?'on':''}">${l}</button>`).join('')}</div>
   </div></div>
  <div class="qn-grid">
-  <div class="qn-card"><div class="k">View mới</div><div class="v">${qnFmt(k.views)} <small>/ ${qnShort(k.targetViews)}</small></div>${qnProg(k.monthViews,k.targetViews,o.pace)}<div class="n">${vPct}% target tháng · cần ${need}%${qnDelta(k.views,k.prevViews)}</div></div>
-  <div class="qn-card"><div class="k">Video đăng mới</div><div class="v">${qnFmt(k.videos)} <small>/ ${qnFmt(k.targetVideos)}</small></div>${qnProg(k.monthVideos,k.targetVideos,o.pace)}<div class="n">${vidPct}% target tháng · ${o.perWeek} video/tuần/PG${qnDelta(k.videos,k.prevVideos)}</div></div>
+  <div class="qn-card"><div class="k">View mới</div><div class="v">${qnFmt(k.views)}${k.targetViews?` <small>/ ${qnShort(k.targetViews)}</small>`:''}</div>${k.targetViews?qnProg(k.monthViews,k.targetViews,o.pace):''}<div class="n">${k.targetViews?`${vPct}% target tháng · cần ${need}%`:'view tăng thêm trong kỳ'}${qnDelta(k.views,k.prevViews)}</div></div>
+  <div class="qn-card"><div class="k">Video đăng mới</div><div class="v">${qnFmt(k.videos)}${k.targetVideos?` <small>/ ${qnFmt(k.targetVideos)}</small>`:''}</div>${k.targetVideos?qnProg(k.monthVideos,k.targetVideos,o.pace):''}<div class="n">${k.targetVideos?`${vidPct}% target tháng · `:''}${o.perWeek} video/tuần/PG${qnDelta(k.videos,k.prevVideos)}</div></div>
   <div class="qn-card"><div class="k">Like mới</div><div class="v">${qnFmt(k.likes)}</div><div class="n">Like/view ${likeRate.toLocaleString('vi-VN',{maximumFractionDigits:1})}%${qnDelta(k.likes,k.prevLikes)}</div></div>
   <div class="qn-card"><div class="k">PG có video mới</div><div class="v">${k.withVideo} <small>/ ${k.pgs}</small></div>${qnProg(k.withVideo,k.pgs,0)}<div class="n">${k.withLink}/${k.pgs} PG đã có link</div></div>
  </div>
@@ -705,7 +705,7 @@ function qnDrawOverview_(){
   <div class="qn-card"><div class="k">Cùng kỳ tháng trước</div><div class="v">${qnShort(k.prevViews)}</div><div class="n">view · ${qnFmt(k.prevVideos)} video</div></div>
  </div>
  <div class="qn-two">
-  <div class="qn-card qn-chart"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>View mới theo ngày</h3><div class="qn-legend"><span style="--c:var(--green)">Đạt mức cần/ngày</span><span style="--c:#e0662f">Dưới mức</span></div></div>${qnChart_(o.series,perDay)}</div>
+  <div class="qn-card qn-chart"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>View mới theo ngày</h3>${perDay?'<div class="qn-legend"><span style="--c:var(--green)">Đạt mức cần/ngày</span><span style="--c:#e0662f">Dưới mức</span></div>':''}</div>${qnChart_(o.series,perDay)}</div>
   <div class="qn-card qn-att"><h3>Theo dõi & cần xử lý</h3>
    <details><summary><span class="cnt">${att.noLink.length}</span><div><div class="t">PG chưa có link</div><div class="d">Thêm link ở mục PG & link</div></div></summary>${list(att.noLink,pgLine)}</details>
    <details><summary><span class="cnt" style="color:#d4572a">${att.errors.length}</span><div><div class="t">Link lỗi / riêng tư</div><div class="d">Robot không đọc được kênh</div></div></summary>${list(att.errors,r=>`<li><b>${e_(r.name)}</b> · @${e_(r.handle)} · lỗi từ ${qnDay((r.errorSince||'').slice(0,10))}<div class="d">${e_((r.error||'').slice(0,140))}</div></li>`)}</details>
@@ -722,8 +722,8 @@ function qnDrawOverview_(){
   ${o.history.slice().reverse().map((h,i,a)=>{const p=a[i+1];return `<tr><td>${qnMonthLabel(h.month)}${h.month===o.month&&o.elapsed<o.days?` (1–${o.elapsed})`:''}</td><td class="num">${qnFmt(h.views)}</td><td class="num">${p&&p.views?qnDelta(h.views,p.views):'—'}</td><td class="num">${qnFmt(h.videos)}</td><td class="num">${qnFmt(h.likes)}</td><td class="num">${h.pgWithVideo}</td></tr>`;}).join('')}
  </tbody></table></div><div class="qn-note">Số liệu tính từ ngày robot bắt đầu quét. Tháng đầu tiên chỉ gồm video đăng trong tháng nên thấp hơn thực tế.</div></div>
  <div class="qn-card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">Chi tiết từng PG</h3><input id="qnSearch" placeholder="Tìm tên, shop, kênh…" value="${e_(QNV.search)}" style="border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:220px"></div>
-  <div class="qn-scroll"><table class="qn-table" id="qnPgTable"><thead><tr><th>PG</th><th>Nhóm</th><th>Chuỗi</th><th class="num">View mới</th><th class="num">Video</th><th class="num">Like</th><th class="num">% target tháng</th><th>Video gần nhất</th><th>Kênh</th></tr></thead><tbody></tbody></table></div></div>
- <div class="qn-note">Vạch đậm trên thanh tiến độ = mức cần đạt tới hôm nay (${need}% target). Xanh: đúng tiến độ · Vàng: chậm dưới 20% · Cam: chậm từ 20%.</div>`;
+  <div class="qn-scroll"><table class="qn-table" id="qnPgTable"><thead><tr><th>PG</th><th>Nhóm</th><th>Chuỗi</th><th class="num">View mới</th><th class="num">Video</th><th class="num">Like</th>${o.kpi.targetViews?'<th class="num">% target tháng</th>':''}<th>Video gần nhất</th><th>Kênh</th></tr></thead><tbody></tbody></table></div></div>
+ ${k.targetViews?`<div class="qn-note">Vạch đậm trên thanh tiến độ = mức cần đạt tới hôm nay (${need}% target). Xanh: đúng tiến độ · Vàng: chậm dưới 20% · Cam: chậm từ 20%.</div>`:''}`;
  qnDrawPgTable_();
  $('qnMonth').onchange=e=>{QNV.month=e.target.value;qnOverview_();};
  $('qnGroup').onchange=e=>{QNV.group=e.target.value;qnOverview_();};
@@ -736,7 +736,7 @@ function qnDrawPgTable_(){
  const o=QNV.data,tb=document.querySelector('#qnPgTable tbody');if(!tb)return;
  const q=QNV.search.trim().toLowerCase();
  const rows=o.pgs.filter(r=>!q||[r.name,r.shop,r.handle,r.group,r.chain].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.views-a.views);
- tb.innerHTML=rows.map(r=>`<tr><td><b>${e_(r.name)}</b><div class="qn-sub">${e_(r.shop||'')}</div></td><td>${e_(r.group||'')}</td><td>${e_(r.chain||'')}</td><td class="num">${qnFmt(r.views)}</td><td class="num">${r.videos}</td><td class="num">${qnFmt(r.likes)}</td><td class="num">${r.targetViews?qnPct(r.monthViews,r.targetViews)+'%':'—'}</td><td>${qnDay(r.lastPost)}</td><td>${r.handle?`<a href="https://www.tiktok.com/@${e_(r.handle)}" target="_blank" rel="noopener">@${e_(r.handle)}</a> `:''}${qnStatusTag(r)}</td></tr>`).join('')||'<tr><td colspan="9" class="qn-empty">Không có PG phù hợp.</td></tr>';
+ tb.innerHTML=rows.map(r=>`<tr><td><b>${e_(r.name)}</b><div class="qn-sub">${e_(r.shop||'')}</div></td><td>${e_(r.group||'')}</td><td>${e_(r.chain||'')}</td><td class="num">${qnFmt(r.views)}</td><td class="num">${r.videos}</td><td class="num">${qnFmt(r.likes)}</td>${o.kpi.targetViews?`<td class="num">${r.targetViews?qnPct(r.monthViews,r.targetViews)+'%':'—'}</td>`:''}<td>${qnDay(r.lastPost)}</td><td>${r.handle?`<a href="https://www.tiktok.com/@${e_(r.handle)}" target="_blank" rel="noopener">@${e_(r.handle)}</a> `:''}${qnStatusTag(r)}</td></tr>`).join('')||'<tr><td colspan="9" class="qn-empty">Không có PG phù hợp.</td></tr>';
 }
 function qnChart_(series,perDay){
  if(!series.length)return '<div class="qn-empty">Chưa có số liệu.</div>';
