@@ -226,8 +226,8 @@ html:not(.ui-force-mobile):not(.mobile-layout) body .sidebar-inner>.sidebar-tagl
 #tab-extensions #channelTool{--channel-row:32px}.channel-grid-compact .channel-chart-name,.channel-grid-compact .channel-chart-value{font-size:12px}.channel-interaction-panel .channel-metric-trainer strong{font-size:12px}.channel-interaction-panel .channel-metric-number{font-size:13px}.channel-dialog input,.channel-dialog select{width:100%;height:40px}.channel-dialog form{display:grid;gap:13px}.channel-dialog label{min-width:0}.channel-summary-compact .channel-stat>span{font-size:10px}.channel-summary-compact .channel-stat strong{font-size:27px}.channel-summary-compact .channel-stat small{font-size:10px}.channel-grid-compact .channel-card h3{font-size:15px}.channel-grid-compact .channel-panel-caption{font-size:10px}.channel-status{font-size:11px}.channel-management>summary{font-size:12px}.channel-management-body{overflow-x:auto}.channel-dialog{border-radius:18px}.mobile-layout #tab-extensions #channelTool{--channel-row:28px}.mobile-layout .channel-summary-compact .channel-stat>span{font-size:7px}.mobile-layout .channel-summary-compact .channel-stat strong{font-size:18px}.mobile-layout .channel-summary-compact .channel-stat small{font-size:7px}.mobile-layout .channel-summary-compact .channel-follow-coverage{font-size:6px}.mobile-layout .channel-summary-compact .channel-team-average{font-size:6.5px}.mobile-layout #channelTool .channel-interaction-panel .channel-metric-trainer strong{font-size:9px}.mobile-layout #channelTool .channel-interaction-panel .channel-metric-number{font-size:10px}.mobile-layout .channel-management-body{padding:0 6px 8px}.mobile-layout .channel-detail-table{min-width:580px}.mobile-layout .channel-dialog{max-height:90svh;overflow:auto;padding:20px}
 </style></head><body>
 <section id="loginScreen" class="auth-screen"><div class="auth-layout"><div class="auth-story"><div class="auth-brand"><span class="logo">QN</span><span>QUẢNG NINH HUB</span></div><div><div class="eyebrow">KHÔNG GIAN XÂY KÊNH CỦA QUẢNG NINH</div><h1>Đều đặn mỗi tuần.<br>Phát triển mỗi ngày.</h1><p>Theo dõi tiến độ đăng video, tăng trưởng follower và tương tác của toàn team.</p></div><div class="auth-points"><span>3 video / tuần cho mỗi nhân viên</span><span>Cùng nhìn thấy tiến độ của toàn team</span><span>Quản lý khu vực, nhân viên và tài khoản</span></div></div><div class="auth-card"><div id="loginIntro"><h2>Chào mừng trở lại</h2><p class="muted">Đăng nhập tài khoản Quảng Ninh Hub của bạn.</p></div><div id="setupNotice" class="setup-notice hidden"></div><form id="loginForm"><label>Tên đăng nhập<input name="username" id="loginUsername" autocomplete="username" required maxlength="80" placeholder="Nhập tên đăng nhập"></label><label>Mật khẩu<input name="password" id="loginPassword" type="password" autocomplete="current-password" required maxlength="256" placeholder="Nhập mật khẩu"></label><button class="primary" type="submit">Đăng nhập</button></form><form id="bootstrapForm" class="hidden"><label>Mã khởi tạo Admin<input id="bootstrapToken" type="password" autocomplete="off" required placeholder="BOOTSTRAP_TOKEN đã đặt trong Supabase"></label><label>Tên hiển thị<input id="bootstrapName" required maxlength="160" placeholder="Tên Admin"></label><label>Tên đăng nhập<input id="bootstrapUsername" required minlength="3" maxlength="80" autocomplete="username"></label><label>Mật khẩu mới<input id="bootstrapPassword" type="password" autocomplete="new-password" required minlength="10" maxlength="256" placeholder="Ít nhất 10 ký tự"></label><button class="primary" type="submit">Tạo Admin đầu tiên</button></form><p id="authMessage" class="form-message" role="alert"></p><div class="auth-foot">Admin tạo tài khoản và gán nhân viên tại mục Tài khoản. Liên hệ Admin nếu quên mật khẩu.</div></div></div></section>
-<div id="mainApp" class="hub-app hidden"><aside class="hub-sidebar"><div class="hub-brand"><span class="logo">QN</span><div><strong>Quảng Ninh Hub</strong><small>XÂY KÊNH TIKTOK</small></div></div><nav class="hub-nav tabs" aria-label="Điều hướng"><button class="active" data-tab="extensions"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/></svg>Xây kênh</button><button data-tab="settings" data-admin-only><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-3c0-5 12-5 12 0v3M16 5a3 3 0 0 1 0 6M19 20v-3a5 5 0 0 0-2-4"/></svg><span class="nav-label-desktop">Khu vực & Nhân viên</span><span class="nav-label-mobile">Đội ngũ</span></button><button data-tab="account"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M7 18c0-5 10-5 10 0"/></svg>Tài khoản</button></nav><div class="hub-user"><span class="logo" id="userAvatar">QN</span><strong id="userName"></strong><span id="userRole"></span><button id="logoutBtn" class="secondary" type="button">Đăng xuất</button></div></aside><main class="hub-main"><header class="hub-top"><div id="breadcrumb">Mở rộng / Xây kênh TikTok</div><span>3 VIDEO / TUẦN</span></header><div id="hubStatus" class="hub-status hidden" role="status"></div><section id="tab-extensions" class="hub-tab active"><div id="channelTool"></div></section><section id="tab-settings" class="hub-tab"><div class="section-heading"><div><h2>Khu vực & Nhân viên</h2><p>Thiết lập đội ngũ và gán nhân viên vào khu vực phụ trách.</p></div></div><div class="panel-grid"><section class="box"><h3>Khu vực</h3><p class="muted">Tạo các khu vực sử dụng trong bộ lọc và phân công.</p><form id="regionForm" class="inline-form"><label>Tên khu vực<input id="regionName" required maxlength="120" placeholder="Ví dụ: Khu vực A"></label><button class="primary" type="submit">Thêm</button></form><div id="regionList" class="list"></div></section><section class="box"><h3>Nhân viên</h3><p class="muted">Giữ nguyên nhân viên khi đổi tên để tiếp tục theo dõi kênh.</p><form id="trainerForm"><input id="trainerEditId" type="hidden"><div class="form-grid"><label>Họ tên nhân viên<input id="trainerName" required maxlength="160" placeholder="Nhập họ tên"></label><label>Khu vực<select id="trainerRegion" required></select></label></div><div><button class="primary" type="submit" id="saveTrainerBtn">Thêm nhân viên</button> <button class="secondary hidden" type="button" id="cancelTrainerEdit">Hủy sửa</button></div></form><div id="trainerList" class="list"></div></section></div></section><section id="tab-account" class="hub-tab"><div class="section-heading"><div><h2>Tài khoản</h2><p id="accountDescription">Quản lý tài khoản đăng nhập và quyền sử dụng.</p></div></div><div id="accountContent"></div></section></main></div>
-<script id="hub-shell-script">let session=null,config={regions:[],trainers:[]},hubAuth_=null,hubConfigVersion_=null,hubUsers_=[],hubSiteUrl_='',hubActive_='extensions';
+<div id="mainApp" class="hub-app hidden"><aside class="hub-sidebar"><div class="hub-brand"><span class="logo">QN</span><div><strong>Quảng Ninh Hub</strong><small>XÂY KÊNH TIKTOK</small></div></div><nav class="hub-nav tabs" aria-label="Điều hướng"><button class="active" data-tab="overview"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/></svg>Tổng quan</button><button data-tab="pgs" data-admin-only><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>PG & link</button><button data-tab="targets" data-admin-only><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1M12 12l8-8"/></svg>Target</button><button data-tab="robot" data-admin-only><svg viewBox="0 0 24 24"><path d="M6 8h12v10H6zM12 4v4M9 13h.01M15 13h.01M3 12v3M21 12v3"/></svg>Robot quét</button><button data-tab="settings" data-admin-only><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-3c0-5 12-5 12 0v3M16 5a3 3 0 0 1 0 6M19 20v-3a5 5 0 0 0-2-4"/></svg><span class="nav-label-desktop">Khu vực & Nhân viên</span><span class="nav-label-mobile">Đội ngũ</span></button><button data-tab="account"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M7 18c0-5 10-5 10 0"/></svg>Tài khoản</button></nav><div class="hub-user"><span class="logo" id="userAvatar">QN</span><strong id="userName"></strong><span id="userRole"></span><button id="logoutBtn" class="secondary" type="button">Đăng xuất</button></div></aside><main class="hub-main"><header class="hub-top"><div id="breadcrumb">Báo cáo / Tổng quan</div><span>3 VIDEO / TUẦN</span></header><div id="hubStatus" class="hub-status hidden" role="status"></div><section id="tab-overview" class="hub-tab active"><div id="qnOverview"></div></section><section id="tab-pgs" class="hub-tab"><div id="qnPgs"></div></section><section id="tab-targets" class="hub-tab"><div id="qnTargets"></div></section><section id="tab-robot" class="hub-tab"><div id="qnRobot"></div></section><section id="tab-extensions" class="hub-tab"><div id="channelTool"></div></section><section id="tab-settings" class="hub-tab"><div class="section-heading"><div><h2>Khu vực & Nhân viên</h2><p>Thiết lập đội ngũ và gán nhân viên vào khu vực phụ trách.</p></div></div><div class="panel-grid"><section class="box"><h3>Khu vực</h3><p class="muted">Tạo các khu vực sử dụng trong bộ lọc và phân công.</p><form id="regionForm" class="inline-form"><label>Tên khu vực<input id="regionName" required maxlength="120" placeholder="Ví dụ: Khu vực A"></label><button class="primary" type="submit">Thêm</button></form><div id="regionList" class="list"></div></section><section class="box"><h3>Nhân viên</h3><p class="muted">Giữ nguyên nhân viên khi đổi tên để tiếp tục theo dõi kênh.</p><form id="trainerForm"><input id="trainerEditId" type="hidden"><div class="form-grid"><label>Họ tên nhân viên<input id="trainerName" required maxlength="160" placeholder="Nhập họ tên"></label><label>Khu vực<select id="trainerRegion" required></select></label></div><div><button class="primary" type="submit" id="saveTrainerBtn">Thêm nhân viên</button> <button class="secondary hidden" type="button" id="cancelTrainerEdit">Hủy sửa</button></div></form><div id="trainerList" class="list"></div></section></div></section><section id="tab-account" class="hub-tab"><div class="section-heading"><div><h2>Tài khoản</h2><p id="accountDescription">Quản lý tài khoản đăng nhập và quyền sử dụng.</p></div></div><div id="accountContent"></div></section></main></div>
+<script id="hub-shell-script">let session=null,config={regions:[],trainers:[]},hubAuth_=null,hubConfigVersion_=null,hubUsers_=[],hubSiteUrl_='',hubActive_='overview';
 const $=id=>document.getElementById(id),e_=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function isAdmin(){return session?.role==='admin';}function isTrainer(){return session?.role==='trainer';}function currentTabId_(){return hubActive_;}
 function hubNotice_(message,error=false){$('hubStatus').textContent=message;$('hubStatus').classList.toggle('hidden',!message);$('hubStatus').style.color=error?'var(--red)':'var(--green-dark)';}
@@ -262,13 +262,12 @@ async function hubRefresh_(){
 }
 async function hubEnter_(out){
  hubAuth_={token:out.token,expires:out.expires};sessionStorage.setItem('trainer_hub_session',JSON.stringify(hubAuth_));await hubRefresh_();
- $('loginForm').reset();$('bootstrapForm').reset();$('bootstrapForm').classList.add('hidden');$('loginIntro').innerHTML='<h2>Chào mừng trở lại</h2><p class="muted">Đăng nhập tài khoản Quảng Ninh Hub của bạn.</p>';$('loginScreen').classList.add('hidden');$('mainApp').classList.remove('hidden');await hubTab_('extensions');
+ $('loginForm').reset();$('bootstrapForm').reset();$('bootstrapForm').classList.add('hidden');$('loginIntro').innerHTML='<h2>Chào mừng trở lại</h2><p class="muted">Đăng nhập tài khoản Quảng Ninh Hub của bạn.</p>';$('loginScreen').classList.add('hidden');$('mainApp').classList.remove('hidden');await hubTab_('overview');
 }
 async function hubTab_(tab){
- if(!session)return;if(tab==='settings'&&!isAdmin())tab='extensions';hubActive_=tab;hubNotice_('');
+ if(!session)return;if(['settings','pgs','targets','robot','extensions'].includes(tab)&&!isAdmin())tab='overview';if(tab==='extensions')tab='overview';hubActive_=tab;hubNotice_('');
  document.querySelectorAll('.hub-tab').forEach(el=>el.classList.toggle('active',el.id==='tab-'+tab));document.querySelectorAll('[data-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===tab));
- $('breadcrumb').textContent={extensions:'Mở rộng / Xây kênh TikTok',settings:'Quản lý / Khu vực & Nhân viên',account:'Quản lý / Tài khoản'}[tab];
- if(tab==='extensions')await renderChannelTool_();else{await hubRefresh_();if(tab==='settings')hubRenderConfig_();else hubRenderAccounts_();}
+ $('breadcrumb').textContent={overview:'Báo cáo / Tổng quan',pgs:'Quản trị / PG & link',targets:'Quản trị / Target',robot:'Quản trị / Robot quét',settings:'Quản lý / Khu vực & Nhân viên',account:'Quản lý / Tài khoản'}[tab];  if(['overview','pgs','targets','robot'].includes(tab))await qnRender_(tab);else{await hubRefresh_();if(tab==='settings')hubRenderConfig_();else hubRenderAccounts_();}
 }
 async function hubSaveConfig_(next){const out=await hubApi_('admin_save_config',{config:next,version:hubConfigVersion_});config=out.config;hubConfigVersion_=out.configVersion;channelView_.data=null;hubRenderConfig_();hubNotice_('Đã lưu khu vực và nhân viên.');}
 function hubRenderConfig_(){
@@ -597,4 +596,259 @@ function channelAssign_(){
 }
 </script>
 <script>hubBoot_();</script>
+<style id="qn-style">
+.qn-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.qn-bar h2{margin:0;font-size:var(--title)}.qn-sub{color:var(--muted);font-size:13px}
+.qn-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qn-filters select,.qn-filters input{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;min-width:0}
+.qn-filters select,.qn-tools input,.qn-tools select{width:auto}
+@media (max-width:560px){.qn-filters select,.qn-tools input,.qn-tools select{width:100%}}
+.qn-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.qn-seg button{border:0;background:none;padding:7px 12px;color:var(--muted)}.qn-seg button.on{background:var(--green);color:#fff}
+.qn-grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+.qn-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0}
+.qn-card .k{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.qn-card .v{font-size:26px;font-weight:800;line-height:1.2;margin:4px 0}.qn-card .v small{font-size:14px;color:var(--muted);font-weight:600}
+.qn-card .n{font-size:12.5px;color:var(--muted)}
+.qn-prog{position:relative;height:7px;border-radius:9px;background:#e6efe9;margin:8px 0 6px;overflow:visible}
+.qn-prog i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--green)}
+.qn-prog b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#172820;border-radius:2px}
+.qn-prog.warn i{background:#d9a21b}.qn-prog.bad i{background:#e0662f}
+.up{color:var(--green)}.down{color:#d4572a}
+.qn-mini{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+.qn-mini .qn-card .v{font-size:20px}
+.qn-two{display:grid;gap:12px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-bottom:12px}
+.qn-three{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
+.qn-card h3{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.qn-chart svg{width:100%;height:220px;display:block}
+.qn-legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}.qn-legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--c)}
+.qn-att details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fafdfb}
+.qn-att summary{list-style:none;display:flex;gap:12px;align-items:center;padding:10px 12px;cursor:pointer}
+.qn-att summary::-webkit-details-marker{display:none}
+.qn-att .cnt{font-size:22px;font-weight:800;min-width:44px}.qn-att .t{font-weight:700}.qn-att .d{font-size:12px;color:var(--muted)}
+.qn-att ul{margin:0;padding:0 12px 10px 12px;list-style:none;max-height:260px;overflow:auto}.qn-att li{padding:6px 0;border-top:1px dashed var(--line);font-size:13px}
+.qn-rank{list-style:none;margin:0;padding:0}.qn-rank li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.qn-rank li:first-child{border-top:0}.qn-rank .no{width:22px;height:22px;border-radius:7px;background:#eef5f1;display:grid;place-items:center;font-size:12px;font-weight:700}
+.qn-rank .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qn-rank .meta{font-size:12px;color:var(--muted)}.qn-rank .r{text-align:right;font-weight:700}
+.qn-table{width:100%;border-collapse:collapse;font-size:13px}.qn-table th,.qn-table td{padding:8px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.qn-table th{font-size:11.5px;text-transform:uppercase;color:var(--muted);letter-spacing:.03em;border-top:0;white-space:nowrap}
+.qn-table td.num,.qn-table th.num{text-align:right;white-space:nowrap}
+.qn-scroll{overflow-x:auto}
+.qn-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:#eef5f1;color:var(--green-dark)}
+.qn-tag.err{background:#fdecea;color:#b3362f}.qn-tag.wait{background:#fff5dd;color:#93680a}.qn-tag.off{background:#eef0ef;color:#6d756f}
+.qn-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.qn-form{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}
+.qn-form label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+.qn-form input,.qn-form select,.qn-card textarea,.qn-num{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;color:var(--text);background:#fff;width:100%}
+.qn-card textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.qn-num{max-width:140px;text-align:right}
+.qn-empty{color:var(--muted);padding:18px;text-align:center}
+.qn-note{font-size:12.5px;color:var(--muted);margin-top:8px}
+@media (max-width:1100px){.qn-grid,.qn-mini{grid-template-columns:repeat(2,minmax(0,1fr))}.qn-two,.qn-three{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.qn-grid,.qn-mini{grid-template-columns:minmax(0,1fr)}.qn-form{grid-template-columns:minmax(0,1fr)}.qn-card .v{font-size:22px}}
+</style>
+<script id="qn-script">
+const QNV={month:null,range:'month',group:'',chain:'',search:'',data:null,pgSearch:'',pgGroup:'',pgs:null,editing:null,tMonth:null};
+const qnFmt=n=>Number(n||0).toLocaleString('vi-VN');
+const qnShort=n=>{n=Number(n||0);if(n>=1e6)return (n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tr';if(n>=1e4)return Math.round(n/1e3).toLocaleString('vi-VN')+'k';return qnFmt(n);};
+const qnPct=(a,b)=>b?Math.round(a/b*100):0;
+const qnVN=()=>new Date(Date.now()+7*3600000).toISOString();
+function qnMonths(){const out=[];let [y,m]=qnVN().slice(0,7).split('-').map(Number);for(let i=0;i<6;i++){out.push(`${y}-${String(m).padStart(2,'0')}`);m--;if(!m){m=12;y--;}}return out;}
+const qnMonthLabel=m=>'Tháng '+Number(m.slice(5))+'/'+m.slice(0,4);
+const qnDay=d=>d?Number(d.slice(8))+'/'+Number(d.slice(5,7)):'—';
+function qnDelta(cur,prev){if(!prev)return '';const p=Math.round((cur-prev)/prev*100);return ` <span class="${p>=0?'up':'down'}">${p>=0?'↗':'↘'} ${Math.abs(p)}%</span>`;}
+function qnProg(val,target,pace){const pct=target?Math.min(100,val/target*100):0,ratio=pace?((target?val/target:0)/pace):1;const cls=!target?'':ratio>=1?'':ratio>=0.8?'warn':'bad';
+ return `<div class="qn-prog ${cls}"><i style="width:${pct}%"></i>${target?`<b style="left:calc(${Math.min(100,pace*100)}% - 1px)"></b>`:''}</div>`;}
+function qnLoading(id,text='Đang tải…'){const el=$(id);if(el)el.innerHTML=`<div class="qn-card qn-empty">${text}</div>`;}
+function qnError(id,err){const el=$(id);if(el)el.innerHTML=`<div class="qn-card qn-empty" style="color:var(--red)">${e_(err.message||err)}</div>`;}
+
+async function qnOverview_(){
+ const root=$('qnOverview');if(!root)return;
+ if(!QNV.month)QNV.month=qnVN().slice(0,7);
+ if(QNV.data===null&&isTrainer()&&!QNV.group&&session.region)QNV.group=session.region;
+ qnLoading('qnOverview');
+ try{QNV.data=await hubApi_('qn_overview',{month:QNV.month,range:QNV.range,group:QNV.group,chain:QNV.chain});}catch(err){return qnError('qnOverview',err);}
+ qnDrawOverview_();
+}
+function qnDrawOverview_(){
+ const o=QNV.data,k=o.kpi,root=$('qnOverview');
+ const upd=o.updated?new Date(o.updated).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'chưa quét lần nào';
+ const scopeName=[QNV.group,QNV.chain].filter(Boolean).join(' · ')||'Toàn khu vực';
+ const isMonth=o.range==='month';
+ const vPct=qnPct(k.monthViews,k.targetViews),vidPct=qnPct(k.monthVideos,k.targetVideos);
+ const need=Math.round(o.pace*100);
+ const likeRate=k.views?(k.likes/k.views*100):0;
+ const perDay=o.days?k.targetViews/o.days:0;
+ const att=o.attention;
+ const list=(rows,fn)=>rows.length?`<ul>${rows.map(fn).join('')}</ul>`:'<ul><li>Không có.</li></ul>';
+ const pgLine=r=>`<li><b>${e_(r.name)}</b> · ${e_(r.group||'')} · ${e_(r.shop||r.chain||'')}${r.handle?` · <a href="https://www.tiktok.com/@${e_(r.handle)}" target="_blank" rel="noopener">@${e_(r.handle)}</a>`:''}</li>`;
+ const rank=(rows,label)=>rows.length?`<ul class="qn-rank">${rows.map((g,i)=>`<li><span class="no">${i+1}</span><div style="min-width:0"><div class="nm">${e_(g.name)}</div><div class="meta">${g.pgs} PG · ${qnFmt(g.videos)} video · ${g.noLink?g.noLink+' chưa link':'đủ link'}</div>${qnProg(g.monthViews,g.targetViews,o.pace)}</div><div class="r">${qnShort(g.views)}<div class="meta">${qnPct(g.monthViews,g.targetViews)}% target</div></div></li>`).join('')}</ul>`:`<div class="qn-empty">Chưa có ${label}.</div>`;
+ const months=qnMonths();
+ root.innerHTML=`
+ <div class="qn-bar"><div><h2>Tổng quan</h2><div class="qn-sub">${qnMonthLabel(o.month)} · ${e_(scopeName)} · ${k.pgs} PG · Cập nhật ${e_(upd)}</div></div>
+  <div class="qn-filters">
+   <select id="qnMonth">${months.map(m=>`<option value="${m}" ${m===o.month?'selected':''}>${qnMonthLabel(m)}</option>`).join('')}</select>
+   <select id="qnGroup"><option value="">Tất cả nhóm</option>${o.groups.map(g=>`<option ${g===QNV.group?'selected':''}>${e_(g)}</option>`).join('')}</select>
+   <select id="qnChain"><option value="">Tất cả chuỗi</option>${o.chains.map(g=>`<option ${g===QNV.chain?'selected':''}>${e_(g)}</option>`).join('')}</select>
+   <div class="qn-seg">${[['month','Cả tháng'],['7d','7 ngày'],['yesterday','Hôm qua']].map(([v,l])=>`<button data-range="${v}" class="${o.range===v?'on':''}">${l}</button>`).join('')}</div>
+  </div></div>
+ <div class="qn-grid">
+  <div class="qn-card"><div class="k">View mới</div><div class="v">${qnFmt(k.views)} <small>/ ${qnShort(k.targetViews)}</small></div>${qnProg(k.monthViews,k.targetViews,o.pace)}<div class="n">${vPct}% target tháng · cần ${need}%${qnDelta(k.views,k.prevViews)}</div></div>
+  <div class="qn-card"><div class="k">Video đăng mới</div><div class="v">${qnFmt(k.videos)} <small>/ ${qnFmt(k.targetVideos)}</small></div>${qnProg(k.monthVideos,k.targetVideos,o.pace)}<div class="n">${vidPct}% target tháng · ${o.perWeek} video/tuần/PG${qnDelta(k.videos,k.prevVideos)}</div></div>
+  <div class="qn-card"><div class="k">Like mới</div><div class="v">${qnFmt(k.likes)}</div><div class="n">Like/view ${likeRate.toLocaleString('vi-VN',{maximumFractionDigits:1})}%${qnDelta(k.likes,k.prevLikes)}</div></div>
+  <div class="qn-card"><div class="k">PG có video mới</div><div class="v">${k.withVideo} <small>/ ${k.pgs}</small></div>${qnProg(k.withVideo,k.pgs,0)}<div class="n">${k.withLink}/${k.pgs} PG đã có link</div></div>
+ </div>
+ <div class="qn-mini">
+  <div class="qn-card"><div class="k">Video có ${e_(o.hashtag||'hashtag')}</div><div class="v">${k.hashtagVideos} <small>/ ${k.periodVideos}</small></div><div class="n">${qnPct(k.hashtagVideos,k.periodVideos)}% video trong kỳ có hashtag</div></div>
+  <div class="qn-card"><div class="k">View / video</div><div class="v">${qnFmt(k.videos?Math.round(k.views/k.videos):0)}</div><div class="n">view mới chia video mới</div></div>
+  <div class="qn-card"><div class="k">Video / PG có link</div><div class="v">${(k.withLink?k.videos/k.withLink:0).toLocaleString('vi-VN',{maximumFractionDigits:1})}</div><div class="n">trong kỳ đang xem</div></div>
+  <div class="qn-card"><div class="k">Cùng kỳ tháng trước</div><div class="v">${qnShort(k.prevViews)}</div><div class="n">view · ${qnFmt(k.prevVideos)} video</div></div>
+ </div>
+ <div class="qn-two">
+  <div class="qn-card qn-chart"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>View mới theo ngày</h3><div class="qn-legend"><span style="--c:var(--green)">Đạt mức cần/ngày</span><span style="--c:#e0662f">Dưới mức</span></div></div>${qnChart_(o.series,perDay)}</div>
+  <div class="qn-card qn-att"><h3>Theo dõi & cần xử lý</h3>
+   <details><summary><span class="cnt">${att.noLink.length}</span><div><div class="t">PG chưa có link</div><div class="d">Thêm link ở mục PG & link</div></div></summary>${list(att.noLink,pgLine)}</details>
+   <details><summary><span class="cnt" style="color:#d4572a">${att.errors.length}</span><div><div class="t">Link lỗi / riêng tư</div><div class="d">Robot không đọc được kênh</div></div></summary>${list(att.errors,r=>`<li><b>${e_(r.name)}</b> · @${e_(r.handle)} · lỗi từ ${qnDay((r.errorSince||'').slice(0,10))}<div class="d">${e_((r.error||'').slice(0,140))}</div></li>`)}</details>
+   <details><summary><span class="cnt" style="color:#d9a21b">${att.idle3.length}</span><div><div class="t">3 ngày chưa đăng video</div><div class="d">Không có bài mới từ ${qnDay(o.lastDay&&new Date(Date.parse(o.lastDay)-2*864e5).toISOString().slice(0,10))}</div></div></summary>${list(att.idle3,r=>pgLine(r).replace('</li>',` · video gần nhất ${qnDay(r.lastPost)}</li>`))}</details>
+   <details><summary><span class="cnt">${att.noVideo.length}</span><div><div class="t">Có link, chưa có video trong kỳ</div><div class="d">${isMonth?qnMonthLabel(o.month):qnDay(o.from)+' – '+qnDay(o.to)}</div></div></summary>${list(att.noVideo,pgLine)}</details>
+  </div>
+ </div>
+ <div class="qn-three">
+  <div class="qn-card"><h3>Theo nhóm</h3>${rank(o.byGroup,'nhóm')}</div>
+  <div class="qn-card"><h3>Theo chuỗi</h3>${rank(o.byChain,'chuỗi')}</div>
+  <div class="qn-card"><h3>Top video</h3>${o.top.length?`<ul class="qn-rank">${o.top.map((v,i)=>`<li><span class="no">${i+1}</span><div style="min-width:0"><div class="nm"><a href="https://www.tiktok.com/@${e_(v.handle)}/video/${e_(v.id)}" target="_blank" rel="noopener">${e_(v.title||'(không tiêu đề)')}</a></div><div class="meta">${e_(v.pg||'')} · đăng ${qnDay(v.posted)}${v.hashtag?' · <span class="qn-tag">hashtag</span>':''}</div></div><div class="r">${qnShort(v.views)}<div class="meta">${qnFmt(v.likes)} like</div></div></li>`).join('')}</ul>`:'<div class="qn-empty">Chưa có video trong kỳ.</div>'}</div>
+ </div>
+ <div class="qn-card" style="margin-bottom:12px"><h3>So sánh theo tháng</h3><div class="qn-scroll"><table class="qn-table"><thead><tr><th>Tháng</th><th class="num">View mới</th><th class="num">So tháng trước</th><th class="num">Video</th><th class="num">Like</th><th class="num">PG có video</th></tr></thead><tbody>
+  ${o.history.slice().reverse().map((h,i,a)=>{const p=a[i+1];return `<tr><td>${qnMonthLabel(h.month)}${h.month===o.month&&o.elapsed<o.days?` (1–${o.elapsed})`:''}</td><td class="num">${qnFmt(h.views)}</td><td class="num">${p&&p.views?qnDelta(h.views,p.views):'—'}</td><td class="num">${qnFmt(h.videos)}</td><td class="num">${qnFmt(h.likes)}</td><td class="num">${h.pgWithVideo}</td></tr>`;}).join('')}
+ </tbody></table></div><div class="qn-note">Số liệu tính từ ngày robot bắt đầu quét. Tháng đầu tiên chỉ gồm video đăng trong tháng nên thấp hơn thực tế.</div></div>
+ <div class="qn-card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">Chi tiết từng PG</h3><input id="qnSearch" placeholder="Tìm tên, shop, kênh…" value="${e_(QNV.search)}" style="border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:220px"></div>
+  <div class="qn-scroll"><table class="qn-table" id="qnPgTable"><thead><tr><th>PG</th><th>Nhóm</th><th>Chuỗi</th><th class="num">View mới</th><th class="num">Video</th><th class="num">Like</th><th class="num">% target tháng</th><th>Video gần nhất</th><th>Kênh</th></tr></thead><tbody></tbody></table></div></div>
+ <div class="qn-note">Vạch đậm trên thanh tiến độ = mức cần đạt tới hôm nay (${need}% target). Xanh: đúng tiến độ · Vàng: chậm dưới 20% · Cam: chậm từ 20%.</div>`;
+ qnDrawPgTable_();
+ $('qnMonth').onchange=e=>{QNV.month=e.target.value;qnOverview_();};
+ $('qnGroup').onchange=e=>{QNV.group=e.target.value;qnOverview_();};
+ $('qnChain').onchange=e=>{QNV.chain=e.target.value;qnOverview_();};
+ root.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{QNV.range=b.dataset.range;qnOverview_();});
+ $('qnSearch').oninput=e=>{QNV.search=e.target.value;qnDrawPgTable_();};
+}
+function qnStatusTag(r){return r.status==='ok'?'<span class="qn-tag">OK</span>':r.status==='error'?'<span class="qn-tag err">Lỗi</span>':r.status==='no_link'?'<span class="qn-tag off">Chưa link</span>':'<span class="qn-tag wait">Chờ quét</span>';}
+function qnDrawPgTable_(){
+ const o=QNV.data,tb=document.querySelector('#qnPgTable tbody');if(!tb)return;
+ const q=QNV.search.trim().toLowerCase();
+ const rows=o.pgs.filter(r=>!q||[r.name,r.shop,r.handle,r.group,r.chain].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.views-a.views);
+ tb.innerHTML=rows.map(r=>`<tr><td><b>${e_(r.name)}</b><div class="qn-sub">${e_(r.shop||'')}</div></td><td>${e_(r.group||'')}</td><td>${e_(r.chain||'')}</td><td class="num">${qnFmt(r.views)}</td><td class="num">${r.videos}</td><td class="num">${qnFmt(r.likes)}</td><td class="num">${r.targetViews?qnPct(r.monthViews,r.targetViews)+'%':'—'}</td><td>${qnDay(r.lastPost)}</td><td>${r.handle?`<a href="https://www.tiktok.com/@${e_(r.handle)}" target="_blank" rel="noopener">@${e_(r.handle)}</a> `:''}${qnStatusTag(r)}</td></tr>`).join('')||'<tr><td colspan="9" class="qn-empty">Không có PG phù hợp.</td></tr>';
+}
+function qnChart_(series,perDay){
+ if(!series.length)return '<div class="qn-empty">Chưa có số liệu.</div>';
+ const W=640,H=220,L=44,B=24,T=12,max=Math.max(perDay*1.15,...series.map(s=>s.views),10);
+ const slot=(W-L-8)/series.length,bw=slot,barW=Math.min(slot*0.7,26),y=v=>T+(H-T-B)*(1-v/max);
+ const ticks=[0,max/3,2*max/3,max];
+ let g=ticks.map(t=>`<line x1="${L}" x2="${W-4}" y1="${y(t)}" y2="${y(t)}" stroke="#e6efe9"/><text x="${L-6}" y="${y(t)+4}" font-size="11" text-anchor="end" fill="#708078">${qnShort(Math.round(t))}</text>`).join('');
+ g+=series.map((s,i)=>{const x=L+i*slot+(slot-barW)/2,h=Math.max(s.views?2:0,(H-T-B)-(y(s.views)-T));return `<rect x="${x}" y="${H-B-h}" width="${Math.max(2,barW)}" height="${h}" rx="3" fill="${perDay&&s.views<perDay?'#e0662f':'#087a4d'}"><title>${qnDay(s.day)}: ${qnFmt(s.views)} view · ${s.videos} video</title></rect>${series.length<=16||i%3===0?`<text x="${x+barW/2}" y="${H-6}" font-size="10.5" text-anchor="middle" fill="#708078">${qnDay(s.day)}</text>`:''}`;}).join('');
+ if(perDay)g+=`<line x1="${L}" x2="${W-4}" y1="${y(perDay)}" y2="${y(perDay)}" stroke="#172820" stroke-dasharray="5 4"/><text x="${L+6}" y="${y(perDay)-5}" font-size="11.5" fill="#172820" font-weight="700">Cần ${qnShort(Math.round(perDay))}/ngày</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="View mới theo ngày">${g}</svg>`;
+}
+
+// ---------- PG & link ----------
+async function qnPgs_(){
+ qnLoading('qnPgs');
+ try{QNV.pgs=(await hubApi_('qn_pg_list')).pgs;}catch(err){return qnError('qnPgs',err);}
+ qnDrawPgs_();
+}
+function qnDrawPgs_(){
+ const root=$('qnPgs'),pgs=QNV.pgs,groups=[...new Set(pgs.map(p=>p.group_name).filter(Boolean))].sort();
+ const q=QNV.pgSearch.trim().toLowerCase();
+ const rows=pgs.filter(p=>(!QNV.pgGroup||p.group_name===QNV.pgGroup)&&(!q||[p.name,p.ma_nv,p.shop,p.handle,p.chain].join(' ').toLowerCase().includes(q)));
+ const tag=p=>!p.active?'<span class="qn-tag off">Tạm dừng</span>':!p.handle?'<span class="qn-tag off">Chưa link</span>':!p.channel||p.channel.status==='pending'?'<span class="qn-tag wait">Chờ quét</span>':p.channel.status==='error'?`<span class="qn-tag err" title="${e_(p.channel.error||'')}">Lỗi</span>`:'<span class="qn-tag">OK</span>';
+ const ed=QNV.editing;
+ root.innerHTML=`<div class="qn-bar"><div><h2>PG & link</h2><div class="qn-sub">${pgs.length} PG · ${pgs.filter(p=>p.handle).length} có link · robot đọc link mỗi sáng</div></div>
+  <div class="qn-filters"><button class="primary" id="qnAdd">＋ Thêm PG</button><button class="secondary" id="qnPasteBtn">Dán từ Google Sheet</button></div></div>
+ ${ed?`<div class="qn-card" style="margin-bottom:12px"><h3>${ed.id?'Sửa PG':'Thêm PG'}</h3><form id="qnEditForm"><div class="qn-form">
+   <label>Họ tên<input name="name" required maxlength="160" value="${e_(ed.name||'')}"></label>
+   <label>Mã NV<input name="ma_nv" maxlength="40" value="${e_(ed.ma_nv||'')}"></label>
+   <label>Nhóm (Trainer)<input name="group_name" list="qnGroups" maxlength="80" value="${e_(ed.group_name||'')}"></label>
+   <label>Chuỗi<input name="chain" list="qnChains" maxlength="60" value="${e_(ed.chain||'')}"></label>
+   <label style="grid-column:span 2">Shop<input name="shop" maxlength="200" value="${e_(ed.shop||'')}"></label>
+   <label style="grid-column:span 2">Link TikTok hoặc @tên kênh<input name="handle" maxlength="300" placeholder="https://www.tiktok.com/@tenkenh" value="${ed.handle?'@'+e_(ed.handle):''}"></label>
+   <label>Trạng thái<select name="active"><option value="1" ${ed.active!==false?'selected':''}>Đang theo dõi</option><option value="0" ${ed.active===false?'selected':''}>Tạm dừng</option></select></label>
+  </div><datalist id="qnGroups">${groups.map(g=>`<option value="${e_(g)}">`).join('')}</datalist><datalist id="qnChains">${[...new Set(pgs.map(p=>p.chain).filter(Boolean))].map(g=>`<option value="${e_(g)}">`).join('')}</datalist>
+  <button class="primary" type="submit">Lưu</button> <button class="secondary" type="button" id="qnCancel">Hủy</button>${ed.id?` <button class="secondary" type="button" id="qnDelete" style="color:var(--red)">Xóa PG</button>`:''}</form></div>`:''}
+ <div class="qn-card hidden" id="qnPaste" style="margin-bottom:12px"><h3>Dán danh sách từ Google Sheet</h3>
+  <p class="qn-note" style="margin-top:0">Chọn 6 cột theo đúng thứ tự <b>Mã NV · Họ tên · Chuỗi · Shop · Nhóm · Link TikTok</b> trong Google Sheet, bấm Ctrl+C rồi dán vào đây. PG trùng Mã NV sẽ được cập nhật, PG mới sẽ được thêm.</p>
+  <textarea id="qnPasteText" placeholder="26046538	Phạm Thuỳ Dung	CellphoneS	Cellphones - 213 Trần Phú	QN-Khanh	https://www.tiktok.com/@..."></textarea>
+  <div class="qn-tools" style="margin-top:8px"><button class="primary" id="qnPasteSave">Nhập danh sách</button><span class="qn-sub" id="qnPasteInfo"></span></div></div>
+ <div class="qn-card" style="margin-bottom:12px"><div class="qn-tools"><input id="qnPgSearch" placeholder="Tìm tên, mã, shop, kênh…" value="${e_(QNV.pgSearch)}" style="border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:240px"><select id="qnPgGroup" style="border:1px solid var(--line);border-radius:10px;padding:7px 10px"><option value="">Tất cả nhóm</option>${groups.map(g=>`<option ${g===QNV.pgGroup?'selected':''}>${e_(g)}</option>`).join('')}</select><span class="qn-sub">${rows.length} dòng</span></div>
+ <div class="qn-scroll"><table class="qn-table"><thead><tr><th>PG</th><th>Mã NV</th><th>Nhóm</th><th>Chuỗi</th><th>Kênh TikTok</th><th>Robot</th><th></th></tr></thead><tbody>
+ ${rows.map(p=>`<tr><td><b>${e_(p.name)}</b><div class="qn-sub">${e_(p.shop||'')}</div></td><td>${e_(p.ma_nv||'')}</td><td>${e_(p.group_name||'')}</td><td>${e_(p.chain||'')}</td><td>${p.handle?`<a href="https://www.tiktok.com/@${e_(p.handle)}" target="_blank" rel="noopener">@${e_(p.handle)}</a>`:'—'}</td><td>${tag(p)}${p.channel?.status==='error'?`<div class="qn-sub">${e_((p.channel.error||'').slice(0,80))}</div>`:''}</td><td><button class="secondary" data-edit="${e_(p.id)}">Sửa</button></td></tr>`).join('')||'<tr><td colspan="7" class="qn-empty">Chưa có PG.</td></tr>'}
+ </tbody></table></div></div>
+ <div class="qn-card"><h3>Hashtag & nhịp đăng</h3><form id="qnSetForm" class="qn-form" style="grid-template-columns:repeat(3,minmax(0,1fr));align-items:end">
+  <label>Hashtag bắt buộc<input name="hashtag" maxlength="60" value="${e_(QNV.data?.hashtag||'#OPPOQuangNinh')}"></label>
+  <label>Số video / tuần / PG<input name="per" type="number" min="0" max="50" value="${QNV.data?.perWeek??3}"></label>
+  <div><button class="primary" type="submit">Lưu</button></div></form>
+  <div class="qn-note">Robot đánh dấu video có hashtag này (không phân biệt hoa thường, có dấu hay không dấu).</div></div>`;
+ $('qnAdd').onclick=()=>{QNV.editing={active:true,group_name:QNV.pgGroup};qnDrawPgs_();};
+ $('qnPasteBtn').onclick=()=>$('qnPaste').classList.toggle('hidden');
+ $('qnPgSearch').oninput=e=>{QNV.pgSearch=e.target.value;const pos=e.target.selectionStart;qnDrawPgs_();const el=$('qnPgSearch');el.focus();el.setSelectionRange(pos,pos);};
+ $('qnPgGroup').onchange=e=>{QNV.pgGroup=e.target.value;qnDrawPgs_();};
+ root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{QNV.editing={...pgs.find(p=>p.id===b.dataset.edit)};qnDrawPgs_();window.scrollTo({top:0,behavior:'smooth'});});
+ if(ed){
+  $('qnCancel').onclick=()=>{QNV.editing=null;qnDrawPgs_();};
+  $('qnEditForm').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target);
+   const row={id:ed.id||'',name:f.get('name'),ma_nv:f.get('ma_nv'),group_name:f.get('group_name'),chain:f.get('chain'),shop:f.get('shop'),handle:f.get('handle'),active:f.get('active')==='1'};
+   if(!row.id&&row.ma_nv&&/^\d+$/.test(row.ma_nv))row.id=row.ma_nv;
+   try{await hubApi_('qn_pg_save',{rows:[row]});hubNotice_('Đã lưu PG. Link mới sẽ được robot đọc ở lần quét tới.');QNV.editing=null;QNV.data=null;await qnPgs_();}catch(err){hubNotice_(err.message,true);}};
+  if(ed.id)$('qnDelete').onclick=async()=>{if(!confirm('Xóa PG '+ed.name+'? Số liệu đã quét vẫn được giữ.'))return;try{await hubApi_('qn_pg_delete',{id:ed.id});QNV.editing=null;QNV.data=null;await qnPgs_();hubNotice_('Đã xóa PG.');}catch(err){hubNotice_(err.message,true);}};
+ }
+ $('qnPasteText').oninput=()=>{const r=qnParsePaste_();$('qnPasteInfo').textContent=r.rows.length?`${r.rows.length} dòng hợp lệ`+(r.skipped?`, bỏ qua ${r.skipped} dòng thiếu tên`:''):'';};
+ $('qnPasteSave').onclick=async()=>{const r=qnParsePaste_();if(!r.rows.length)return hubNotice_('Chưa có dòng hợp lệ để nhập.',true);
+  const byMa=new Map(pgs.filter(p=>p.ma_nv).map(p=>[p.ma_nv,p.id]));
+  const rows=r.rows.map(x=>({...x,id:(x.ma_nv&&byMa.get(x.ma_nv))||(x.ma_nv&&/^\d+$/.test(x.ma_nv)?x.ma_nv:''),active:true}));
+  try{await hubApi_('qn_pg_save',{rows});hubNotice_(`Đã nhập ${rows.length} PG.`);QNV.data=null;await qnPgs_();}catch(err){hubNotice_(err.message,true);}};
+ $('qnSetForm').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target);try{await hubApi_('qn_settings_save',{hashtag:f.get('hashtag'),videosPerWeek:f.get('per')});QNV.data=null;hubNotice_('Đã lưu hashtag và nhịp đăng.');}catch(err){hubNotice_(err.message,true);}};
+}
+function qnParsePaste_(){
+ const lines=($('qnPasteText').value||'').split(/\r?\n/).filter(l=>l.trim());let skipped=0;
+ const rows=lines.map(l=>{const c=l.split('\t').map(x=>x.trim());if(c.length<2||!c[1]||/^(họ tên|tên pg|off)$/i.test(c[1])){skipped++;return null;}
+  const h=(c[5]||'').match(/(?:%40|@)([A-Za-z0-9._]{2,24})/);return {ma_nv:/^\d+$/.test(c[0])?c[0]:'',name:c[1],chain:c[2]||'',shop:c[3]||'',group_name:c[4]||'',handle:h?h[1]:''};}).filter(Boolean);
+ return {rows,skipped};
+}
+
+// ---------- Target ----------
+async function qnTargets_(){
+ if(!QNV.tMonth)QNV.tMonth=qnVN().slice(0,7);
+ qnLoading('qnTargets');
+ let t;try{t=await hubApi_('qn_targets',{month:QNV.tMonth});}catch(err){return qnError('qnTargets',err);}
+ const root=$('qnTargets'),tot=t.chains.reduce((a,c)=>({v:a.v+c.pgs*c.view_per_pg,vid:a.vid+c.pgs*c.video_per_pg}),{v:0,vid:0});
+ root.innerHTML=`<div class="qn-bar"><div><h2>Target</h2><div class="qn-sub">Target view và video mỗi PG / tháng, theo chuỗi</div></div>
+  <div class="qn-filters"><select id="qnTMonth">${qnMonths().concat([(()=>{let [y,m]=qnVN().slice(0,7).split('-').map(Number);m++;if(m>12){m=1;y++;}return `${y}-${String(m).padStart(2,'0')}`;})()]).sort().reverse().map(m=>`<option value="${m}" ${m===t.month?'selected':''}>${qnMonthLabel(m)}</option>`).join('')}</select></div></div>
+ <div class="qn-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="qn-card"><div class="k">Target vùng · view</div><div class="v">${qnShort(tot.v)}</div></div><div class="qn-card"><div class="k">Target vùng · video</div><div class="v">${qnFmt(tot.vid)}</div></div></div>
+ <div class="qn-card"><form id="qnTForm"><div class="qn-scroll"><table class="qn-table"><thead><tr><th>Chuỗi</th><th class="num">Số PG</th><th class="num">View / PG / tháng</th><th class="num">Video / PG / tháng</th><th class="num">Tổng chuỗi</th></tr></thead><tbody>
+  ${t.chains.map(c=>`<tr data-chain="${e_(c.chain)}"><td><b>${e_(c.chain)}</b>${c.saved?'':' <span class="qn-tag off">mặc định</span>'}</td><td class="num">${c.pgs}</td><td class="num"><input class="qn-num" name="v" type="number" min="0" step="100" value="${c.view_per_pg}"></td><td class="num"><input class="qn-num" name="vid" type="number" min="0" value="${c.video_per_pg}"></td><td class="num">${qnShort(c.pgs*c.view_per_pg)} view · ${qnFmt(c.pgs*c.video_per_pg)} video</td></tr>`).join('')}
+  <tr data-chain="*"><td><b>Mặc định</b><div class="qn-sub">dùng cho chuỗi mới</div></td><td></td><td class="num"><input class="qn-num" name="v" type="number" min="0" step="100" value="${t.fallback.view_per_pg}"></td><td class="num"><input class="qn-num" name="vid" type="number" min="0" value="${t.fallback.video_per_pg}"></td><td></td></tr>
+ </tbody></table></div><div class="qn-tools" style="margin-top:10px"><button class="primary" type="submit">Lưu target ${qnMonthLabel(t.month).toLowerCase()}</button>${t.savedMonth?'':'<span class="qn-sub">Đang dùng mức mặc định — bấm Lưu để chốt cho tháng này.</span>'}</div></form></div>`;
+ $('qnTMonth').onchange=e=>{QNV.tMonth=e.target.value;qnTargets_();};
+ $('qnTForm').onsubmit=async ev=>{ev.preventDefault();const rows=[...root.querySelectorAll('tr[data-chain]')].map(tr=>({chain:tr.dataset.chain,view_per_pg:tr.querySelector('[name=v]').value,video_per_pg:tr.querySelector('[name=vid]').value}));
+  try{await hubApi_('qn_targets_save',{month:t.month,rows});QNV.data=null;hubNotice_('Đã lưu target.');await qnTargets_();}catch(err){hubNotice_(err.message,true);}};
+}
+
+// ---------- Robot ----------
+async function qnRobot_(){
+ qnLoading('qnRobot');let r;try{r=await hubApi_('qn_robot');}catch(err){return qnError('qnRobot',err);}
+ const last=r.scans.find(s=>s.finished_at),tm=s=>s?new Date(s).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'—';
+ const running=r.scans.find(s=>!s.finished_at&&Date.now()-Date.parse(s.started_at)<3*3600000);
+ $('qnRobot').innerHTML=`<div class="qn-bar"><div><h2>Robot quét</h2><div class="qn-sub">Lịch quét, kênh lỗi, nhật ký robot</div></div>
+  <div class="qn-filters"><a class="secondary" style="padding:8px 12px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:inherit" href="https://github.com/gialuongkhanh-del/quangninh/actions/workflows/robot.yml" target="_blank" rel="noopener">Quét ngay (GitHub) ↗</a></div></div>
+ <div class="qn-card" style="margin-bottom:12px"><b>${running?'Robot đang quét…':last?'Robot đang hoạt động':'Robot chưa chạy lần nào'}</b><div class="qn-sub">${last?`Lần quét gần nhất: số ngày ${qnDay(last.day)} · xong ${tm(last.finished_at)}. `:''}Lịch: mỗi ngày lúc 3h05 sáng. Robot đọc 50 video gần nhất mỗi kênh (lần đầu 120 video); kênh lỗi được quét lại 1 lần sau 3 phút.</div></div>
+ <div class="qn-grid"><div class="qn-card"><div class="k">Kênh quét OK</div><div class="v">${r.ok}</div></div><div class="qn-card"><div class="k">Kênh lỗi</div><div class="v" style="color:#d4572a">${r.errors.length}</div></div><div class="qn-card"><div class="k">PG chưa có link</div><div class="v">${r.noLink}</div></div><div class="qn-card"><div class="k">Chờ quét (link mới)</div><div class="v">${r.pending}</div></div></div>
+ <div class="qn-two"><div class="qn-card"><h3>Kênh đang lỗi (${r.errors.length})</h3>${r.errors.length?`<ul class="qn-rank">${r.errors.map(c=>`<li><span class="no">!</span><div style="min-width:0"><div class="nm">${e_(c.pg?.name||'')} · <a href="https://www.tiktok.com/@${e_(c.handle)}" target="_blank" rel="noopener">@${e_(c.handle)}</a></div><div class="meta">${e_(c.pg?.shop||'')} · lỗi từ ${qnDay((c.error_since||'').slice(0,10))}</div><div class="meta">${e_((c.error||'').slice(0,160))}</div></div><div></div></li>`).join('')}</ul><div class="qn-note">Thường do kênh để riêng tư, đổi tên hoặc link sai. Kiểm tra lại link ở mục PG & link.</div>`:'<div class="qn-empty">Không có kênh lỗi.</div>'}</div>
+ <div class="qn-card"><h3>10 lần quét gần nhất</h3><div class="qn-scroll"><table class="qn-table"><thead><tr><th>Số ngày</th><th>Kiểu</th><th>Bắt đầu</th><th>Xong</th><th class="num">OK</th><th class="num">Lỗi</th><th class="num">Video mới</th></tr></thead><tbody>${r.scans.map(s=>`<tr><td>${qnDay(s.day)}</td><td>${s.kind==='schedule'?'Theo lịch':'Bấm tay'}</td><td>${tm(s.started_at)}</td><td>${s.finished_at?tm(s.finished_at):'đang chạy'}</td><td class="num">${s.ok}</td><td class="num">${s.failed}</td><td class="num">${s.new_videos}</td></tr>`).join('')||'<tr><td colspan="7" class="qn-empty">Chưa có lần quét nào.</td></tr>'}</tbody></table></div></div></div>`;
+}
+async function qnRender_(tab){
+ if(tab==='overview')return qnOverview_();
+ if(tab==='pgs')return qnPgs_();
+ if(tab==='targets')return qnTargets_();
+ if(tab==='robot')return qnRobot_();
+}
+</script>
+
 </body></html>
