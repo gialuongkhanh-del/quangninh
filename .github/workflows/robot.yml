@@ -1,0 +1,30 @@
+name: Robot quét TikTok
+on:
+  schedule:
+    - cron: "5 20 * * *"   # 03:05 sáng giờ Việt Nam mỗi ngày
+  workflow_dispatch:
+    inputs:
+      handle:
+        description: "Chỉ quét 1 kênh (gõ tên kênh, bỏ trống = quét tất cả)"
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: robot-tiktok
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -U yt-dlp requests
+      - run: python robot/scan.py
+        env:
+          SUPABASE_URL: https://vuavxngfzuwzmnpnnjzr.supabase.co
+          SUPABASE_SECRET: ${{ secrets.SUPABASE_SECRET }}
+          ONLY_HANDLE: ${{ inputs.handle }}
+          SCAN_KIND: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
