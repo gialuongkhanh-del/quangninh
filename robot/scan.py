@@ -4,7 +4,7 @@ Mỗi lần chạy: đọc danh sách PG có link, lấy các video mới nhất
 (số liệu công khai), so với lần quét trước để ra view/like TĂNG THÊM, rồi ghi
 vào Supabase. Chạy lại trong cùng ngày không bị cộng trùng.
 """
-import os, sys, time, random, json, unicodedata, traceback
+import os, re, sys, time, random, json, unicodedata, traceback
 from datetime import datetime, timedelta, timezone
 import requests
 from yt_dlp import YoutubeDL
@@ -72,8 +72,11 @@ def main():
     scan_day = (now - timedelta(days=1)).date() if now.hour < 12 else now.date()
     month_start = scan_day.replace(day=1)
     settings = {r["key"]: r["value"] for r in api("GET", "qn_setting", params={"select": "key,value"})}
-    tag = fold(str(settings.get("hashtag") or "")).strip()
-    tag_only = bool(settings.get("hashtag_only")) and bool(tag)
+    # Có thể nhập nhiều hashtag, cách nhau bằng dấu cách hoặc dấu phẩy.
+    # Video có ít nhất 1 hashtag trong danh sách thì được tính.
+    tags = ["#" + t.lstrip("#") for t in re.split(r"[\s,;]+", fold(str(settings.get("hashtag") or ""))) if t.strip("#")]
+    tag = " ".join(tags)
+    tag_only = bool(settings.get("hashtag_only")) and bool(tags)
     try:
         count_from = datetime.strptime(str(settings.get("count_from") or "2000-01-01"), "%Y-%m-%d").date()
     except ValueError:
@@ -102,7 +105,7 @@ def main():
                 for i in range(0, len(ids), 80):
                     chunk = ids[i:i+80]
                     if chunk:
-                        for r in api("GET", "qn_video", params={"select": "id,views,likes", "id": "in.(" + ",".join(chunk) + ")"}):
+                        for r in api("GET", "qn_video", params={"select": "id,views,likes,has_hashtag,posted_at", "id": "in.(" + ",".join(chunk) + ")"}):
                             old[r["id"]] = r
                 daily, rows, missing_stats = {}, [], 0
                 for e in entries:
@@ -114,10 +117,14 @@ def main():
                     posted = vn_day(e.get("timestamp"))
                     prev = old.get(e["id"])
                     text = (e.get("title") or e.get("description") or "")[:500]
-                    has_tag = bool(tag) and tag in fold(text)
+                    folded = fold(text)
+                    has_tag = any(t in folded for t in tags)
                     counted = (has_tag or not tag_only) and posted is not None and posted >= count_from \
                         and not (first and posted < month_start)
-                    if counted and prev:
+                    # Video đã có trong hệ thống nhưng trước đây chưa được tính (ví dụ vừa đổi hashtag)
+                    # thì tính như video mới: cộng toàn bộ view/like và số video.
+                    counted_before = bool(prev) and (bool(prev.get("has_hashtag")) or not tag_only)
+                    if counted and counted_before:
                         d = daily.setdefault(scan_day, [0, 0, 0])
                         d[0] += max(0, views - (prev["views"] or 0))
                         d[1] += max(0, likes - (prev["likes"] or 0))
