@@ -1,7 +1,7 @@
 name: Robot quét TikTok
 on:
   schedule:
-    - cron: "5 20 * * *"   # 03:05 sáng giờ Việt Nam mỗi ngày
+    - cron: "*/30 * * * *"   # 30 phút quét 1 lần (GitHub có thể chạy trễ vài phút)
   workflow_dispatch:
     inputs:
       handle:
