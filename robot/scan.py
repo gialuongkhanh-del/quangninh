@@ -69,7 +69,8 @@ def fetch(handle, limit):
 
 def main():
     now = datetime.now(VN)
-    scan_day = (now - timedelta(days=1)).date() if now.hour < 12 else now.date()
+    # Lần quét lúc 0h–4h sáng tính cho ngày hôm trước, các lần quét khác (30 phút/lần) tính cho hôm nay.
+    scan_day = (now - timedelta(days=1)).date() if now.hour < 4 else now.date()
     month_start = scan_day.replace(day=1)
     settings = {r["key"]: r["value"] for r in api("GET", "qn_setting", params={"select": "key,value"})}
     # Có thể nhập nhiều hashtag, cách nhau bằng dấu cách hoặc dấu phẩy.
