@@ -1,0 +1,82 @@
+name: Đổi hashtag và tính lại (chạy 1 lần)
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Gõ XOA để xóa số liệu đã tính từ 3/12 và tính lại với hashtag mới"
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: robot-tiktok
+  cancel-in-progress: false
+jobs:
+  reset:
+    if: ${{ inputs.confirm == 'XOA' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SUPABASE_URL: https://vuavxngfzuwzmnpnnjzr.supabase.co
+      SUPABASE_SECRET: ${{ secrets.SUPABASE_SECRET }}
+      NEW_TAGS: "#HuấnLuyệnViênAI #OPPOWATCH5 #VNOPPOA7PRO #VOR17"
+      RESET_FROM: "2026-12-03"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -U yt-dlp requests
+      - name: Đổi hashtag và xóa số liệu cũ
+        shell: python
+        run: |
+          import os, json, requests
+          url = os.environ["SUPABASE_URL"] + "/rest/v1/"
+          key = os.environ["SUPABASE_SECRET"].strip()
+          h = {"apikey": key, "Content-Type": "application/json"}
+          if not key.startswith("sb_"):
+              h["Authorization"] = "Bearer " + key
+          def call(m, p, body=None, prefer="return=minimal"):
+              r = requests.request(m, url + p, headers={**h, "Prefer": prefer}, data=None if body is None else json.dumps(body), timeout=60)
+              print(m, p, r.status_code, r.text[:200])
+              r.raise_for_status()
+              return r
+          before = call("GET", "qn_setting?select=key,value", prefer="").json()
+          print("Cài đặt trước:", before)
+          call("POST", "qn_setting?on_conflict=key", [
+              {"key": "hashtag", "value": os.environ["NEW_TAGS"]},
+              {"key": "hashtag_only", "value": True}], prefer="resolution=merge-duplicates,return=minimal")
+          call("DELETE", "qn_pg_daily?day=gte." + os.environ["RESET_FROM"])
+          call("PATCH", "qn_video?has_hashtag=eq.true", {"has_hashtag": False})
+          print("Cài đặt sau:", call("GET", "qn_setting?select=key,value", prefer="").json())
+      - name: Quét lại toàn bộ kênh
+        run: python robot/scan.py
+        env:
+          SCAN_KIND: manual
+      - name: Báo cáo theo từng hashtag
+        shell: python
+        run: |
+          import os, re, unicodedata, requests
+          url = os.environ["SUPABASE_URL"] + "/rest/v1/"
+          key = os.environ["SUPABASE_SECRET"].strip()
+          h = {"apikey": key}
+          if not key.startswith("sb_"):
+              h["Authorization"] = "Bearer " + key
+          def fold(s):
+              s = unicodedata.normalize("NFD", s or "")
+              return "".join(c for c in s if unicodedata.category(c) != "Mn").replace("đ", "d").replace("Đ", "D").lower()
+          tags = ["#" + t.lstrip("#") for t in re.split(r"[\s,;]+", fold(os.environ["NEW_TAGS"])) if t.strip("#")]
+          rows, start = [], 0
+          while True:
+              r = requests.get(url + "qn_video", params={"select": "id,pg_id,title,views,likes,posted_at", "posted_at": "gte." + os.environ["RESET_FROM"] + "T00:00:00+07:00"},
+                               headers={**h, "Range": f"{start}-{start+999}"}, timeout=60)
+              r.raise_for_status(); b = r.json(); rows += b
+              if len(b) < 1000: break
+              start += 1000
+          print(f"Tổng video đăng từ {os.environ['RESET_FROM']}: {len(rows)}")
+          anyv = [v for v in rows if any(t in fold(v["title"]) for t in tags)]
+          for t in tags + ["#oppoquangninh"]:
+              m = [v for v in rows if t in fold(v["title"])]
+              print(f"REPORT {t}: {len(m)} video, {len(set(v['pg_id'] for v in m))} PG, {sum(v['views'] or 0 for v in m)} view, {sum(v['likes'] or 0 for v in m)} like")
+          print(f"REPORT TONG (có ít nhất 1 trong 4 hashtag): {len(anyv)} video, {len(set(v['pg_id'] for v in anyv))} PG, {sum(v['views'] or 0 for v in anyv)} view, {sum(v['likes'] or 0 for v in anyv)} like")
+          d = requests.get(url + "qn_pg_daily", params={"select": "new_views,new_likes,new_videos", "day": "gte." + os.environ["RESET_FROM"]}, headers=h, timeout=60).json()
+          print(f"REPORT SO TREN WEB: {sum(x['new_videos'] or 0 for x in d)} video, {sum(x['new_views'] or 0 for x in d)} view, {sum(x['new_likes'] or 0 for x in d)} like")
