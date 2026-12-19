@@ -863,7 +863,7 @@ function qnDrawCampaign_(){
  const vlink=v=>`https://www.tiktok.com/@${e_(v.handle)}/video/${e_(v.id)}`;
  root.innerHTML=`<div class="qn-card" style="margin-bottom:12px"><div class="qn-filters" style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">
   <label>Chiến dịch (hashtag)<select id="qnCTag">${c.tags.map(t=>`<option ${t===c.tag?'selected':''}>${e_(t)}</option>`).join('')}</select></label>
-  <label>Nhóm<select id="qnCGroup"><option value="">Tất cả nhóm</option>${c.groupsAll.map(g=>`<option ${g===c.group?'selected':''}>${e_(g)}</option>`).join('')}</select></label>
+  <label>Trainer (nhóm)<select id="qnCGroup"><option value="">Tất cả trainer</option>${c.groupsAll.map(g=>`<option ${g===c.group?'selected':''}>${e_(g)}</option>`).join('')}</select></label>
   ${isAdmin()?`<label>Target clip / PG<input id="qnCTarget" type="number" min="1" max="50" value="${c.target}" style="width:90px"></label><button class="secondary" id="qnCTargetSave">Lưu target</button>`:''}
   <span class="qn-sub" style="margin-left:auto">Tính video có ${e_(c.tag)} đăng từ ${e_(c.from.split('-').reverse().join('/'))} · cập nhật ${e_(tm)}</span></div></div>
  <div class="qn-grid">
@@ -872,24 +872,26 @@ function qnDrawCampaign_(){
   ${card('Lượt xem (view)',qnFmt(k.views),`${qnFmt(k.likes)} tim · ${qnFmt(k.comments)} bình luận`)}
   ${card('Chia sẻ',qnFmt(k.shares),`${qnFmt(k.pgs-k.withLink)} PG chưa gắn link TikTok`)}
  </div>
- <div class="qn-card" style="margin-bottom:12px"><h3>Tiến độ theo nhóm</h3><div class="qn-scroll"><table class="qn-table"><thead><tr><th>Nhóm</th><th class="num">PG</th><th class="num">Đã tham gia</th><th class="num">Đạt target</th><th class="num">Clip đạt / Target</th><th class="num">%</th><th class="num">View</th></tr></thead><tbody>
-  ${c.groups.map(g=>`<tr><td><b>${e_(g.group)}</b></td><td class="num">${g.pgs}</td><td class="num">${g.participants}</td><td class="num">${g.done}</td><td class="num">${g.countedClips} / ${g.targetClips}</td><td class="num">${qnPct(g.countedClips,g.targetClips)}%</td><td class="num">${qnFmt(g.views)}</td></tr>`).join('')}
+ <div class="qn-card" style="margin-bottom:12px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px"><h3 style="margin:0">Tiến độ theo trainer</h3><span class="qn-sub">Bấm vào tên trainer để xem PG và kênh của trainer đó</span>${c.group?`<button class="secondary" data-cgroup="" style="margin-left:auto">← Xem tất cả trainer</button>`:''}</div><div class="qn-scroll"><table class="qn-table"><thead><tr><th>Trainer (nhóm)</th><th class="num">PG</th><th class="num">Đã tham gia</th><th class="num">Đạt target</th><th class="num">Clip đạt / Target</th><th class="num">%</th><th class="num">View</th></tr></thead><tbody>
+  ${c.groups.map(g=>`<tr><td><a href="#" data-cgroup="${e_(g.group)}"><b>${e_(g.group)}</b></a></td><td class="num">${g.pgs}</td><td class="num">${g.participants}</td><td class="num">${g.done}</td><td class="num">${g.countedClips} / ${g.targetClips}</td><td class="num">${qnPct(g.countedClips,g.targetClips)}%</td><td class="num">${qnFmt(g.views)}</td></tr>`).join('')}
  </tbody></table></div></div>
- <div class="qn-card" style="margin-bottom:12px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px"><h3 style="margin:0">Tiến độ chi tiết PG</h3>
+ <div class="qn-card" style="margin-bottom:12px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px"><h3 style="margin:0">Tiến độ chi tiết PG${c.group?' · '+e_(c.group):''}</h3>
+  <span class="qn-seg">${['',...c.groupsAll].map(g=>`<button type="button" data-cgroup="${e_(g)}" class="${g===(c.group||'')?'on':''}">${g?e_(g):'Tất cả'}</button>`).join('')}</span>
   <input id="qnCSearch" placeholder="Tìm tên, mã NV, kênh…" value="${e_(QNV.cSearch||'')}" style="border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:200px">
   <select id="qnCFilter" style="border:1px solid var(--line);border-radius:10px;padding:7px 10px"><option value="">Tất cả PG</option><option value="todo" ${f==='todo'?'selected':''}>Chưa đạt target</option><option value="done" ${f==='done'?'selected':''}>Đã đạt target</option></select>
   <span class="qn-sub">${rows.length} PG</span><button class="secondary" id="qnCExport" style="margin-left:auto">Tải Excel</button></div>
-  <div class="qn-scroll"><table class="qn-table"><thead><tr><th>Mã NV</th><th>PG</th><th>Nhóm</th><th>Kênh TikTok</th><th class="num">Clip / Target</th><th class="num">%</th><th class="num">View</th><th class="num">Tim</th><th>Trạng thái</th><th>Clip</th></tr></thead><tbody>
+  <div class="qn-scroll"><table class="qn-table"><thead><tr><th>Mã NV</th><th>PG</th><th>Trainer</th><th>Kênh TikTok</th><th class="num">Clip / Target</th><th class="num">%</th><th class="num">View</th><th class="num">Tim</th><th>Trạng thái</th><th>Clip</th></tr></thead><tbody>
   ${rows.map(r=>`<tr><td>${e_(r.ma_nv||'')}</td><td><b>${e_(r.name)}</b><div class="qn-sub">${e_(r.shop||'')}</div></td><td>${e_(r.group||'')}</td><td>${r.handle?`<a href="https://www.tiktok.com/@${e_(r.handle)}" target="_blank" rel="noopener">@${e_(r.handle)}</a>`:'—'}</td><td class="num"><b>${r.clips}</b> / ${r.target}</td><td class="num">${r.pct}%</td><td class="num">${qnFmt(r.views)}</td><td class="num">${qnFmt(r.likes)}</td><td>${qnCampStatus_(r)}</td><td>${r.videos.slice(0,5).map((v,i)=>`<a href="${vlink(v)}" target="_blank" rel="noopener">#${i+1}</a>`).join(' ')}</td></tr>`).join('')||'<tr><td colspan="10" class="qn-empty">Không có PG phù hợp.</td></tr>'}
   </tbody></table></div></div>
  <div class="qn-card"><h3>Top clip ${e_(c.tag)}</h3>${c.top.length?'<ol class="qn-rank">'+c.top.map((v,i)=>`<li><span class="no">${i+1}</span><div style="min-width:0"><div class="nm"><a href="${vlink(v)}" target="_blank" rel="noopener">${e_(v.title||'(không tiêu đề)')}</a></div><div class="meta">${e_(v.pg||'')} · @${e_(v.handle)}</div></div><div class="r">${qnShort(v.views)}<div class="meta">${qnFmt(v.likes)} tim</div></div></li>`).join('')+'</ol>':'<div class="qn-empty">Chưa có clip nào gắn hashtag này.</div>'}</div>`;
  $('qnCTag').onchange=e=>{QNV.cTag=e.target.value;qnCampaign_();};
  $('qnCGroup').onchange=e=>{QNV.cGroup=e.target.value;qnCampaign_();};
+ root.querySelectorAll('[data-cgroup]').forEach(b=>b.onclick=ev=>{ev.preventDefault();QNV.cGroup=b.dataset.cgroup;qnCampaign_();});
  $('qnCFilter').onchange=e=>{QNV.cFilter=e.target.value;qnDrawCampaign_();};
  $('qnCSearch').oninput=e=>{QNV.cSearch=e.target.value;const pos=e.target.selectionStart;qnDrawCampaign_();const el=$('qnCSearch');el.focus();el.setSelectionRange(pos,pos);};
  if($('qnCTargetSave'))$('qnCTargetSave').onclick=async()=>{try{await hubApi_('qn_campaign_target_save',{target:$('qnCTarget').value});hubNotice_('Đã lưu target clip.');await qnCampaign_();}catch(err){hubNotice_(err.message,true);}};
  $('qnCExport').onclick=()=>{const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const head=['Mã NV','Tên PG','Nhóm','Shop','Kênh TikTok','Số clip','Target','%','View','Tim','Bình luận','Chia sẻ','Trạng thái','Link clip'];
+  const head=['Mã NV','Tên PG','Trainer','Shop','Kênh TikTok','Số clip','Target','%','View','Tim','Bình luận','Chia sẻ','Trạng thái','Link clip'];
   const lines=[head,...rows.map(r=>[r.ma_nv,r.name,r.group,r.shop,r.handle?'@'+r.handle:'',r.clips,r.target,r.pct+'%',r.views,r.likes,r.comments,r.shares,
    {done:'Đạt',partial:'Thiếu '+(r.target-r.clips)+' clip',no_link:'Chưa link',error:'Kênh lỗi',none:'Chưa đăng'}[r.status],r.videos.map(v=>`https://www.tiktok.com/@${v.handle}/video/${v.id}`).join(' ')])];
   const blob=new Blob(['\ufeff'+lines.map(l=>l.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
